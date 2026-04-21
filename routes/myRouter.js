@@ -1,5 +1,5 @@
 //  external dependencies
-const { Router } = require('express');
+const { Router } = require("express");
 const myRouter = Router();
 const bcrypt = require("bcryptjs");
 const passport = require("passport");
@@ -7,19 +7,17 @@ const passport = require("passport");
 //  local dependencies
 const pool = require("../db/pool.js");
 
-myRouter.get('/create', (req, res) => {
+myRouter.get("/create", (req, res) => {
   res.render("createUser");
-})
+});
 
-myRouter.post('/create', async (req, res, next) => {
+myRouter.post("/create", async (req, res, next) => {
   try {
     const pwdHash = await bcrypt.hash(req.body.password, 12);
-    await pool.query("INSERT INTO user_data (username, hashed_pwd, last_name, first_name) VALUES ($1, $2, $3, $4)", [
-      req.body.username,
-      pwdHash,
-      req.body.lastName, 
-      req.body.firstName
-    ]);
+    await pool.query(
+      "INSERT INTO user_data (username, hashed_pwd, last_name, first_name) VALUES ($1, $2, $3, $4)",
+      [req.body.username, pwdHash, req.body.lastName, req.body.firstName],
+    );
     res.redirect("/");
   } catch (err) {
     console.error(err);
@@ -31,8 +29,8 @@ myRouter.post(
   "/log-in",
   passport.authenticate("local", {
     successRedirect: "/",
-    failureRedirect: "/"
-  })
+    failureRedirect: "/",
+  }),
 );
 
 myRouter.get("/log-out", (req, res, next) => {
@@ -44,8 +42,7 @@ myRouter.get("/log-out", (req, res, next) => {
   });
 });
 
-
-myRouter.get('/', (req, res) => {
+myRouter.get("/", (req, res) => {
   res.render("home", { user: req.user });
 });
 
