@@ -44,7 +44,7 @@ myRouter.post("/create", [createValidators], async (req, res, next) => {
 myRouter.post(
   "/log-in",
   [loginValidators],
-  (req, res) => {
+  (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       console.error(
@@ -54,6 +54,7 @@ myRouter.post(
         .status(400)
         .render("home", { user: req.user, errors: errors.array() });
     }
+    next();
   },
   passport.authenticate("local", {
     successRedirect: "/",

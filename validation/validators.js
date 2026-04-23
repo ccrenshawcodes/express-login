@@ -18,6 +18,13 @@ const createValidators = [
 ];
 
 const loginValidators = [
+  body("username")
+    .trim()
+    .notEmpty()
+    .withMessage("username must not be empty")
+    .isLength({ min: 3, max: 30 })
+    .withMessage("username must be between 3 and 30 characters")
+    .escape(),
   body("password")
     .trim()
     .notEmpty()
