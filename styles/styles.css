@@ -51,6 +51,9 @@ input {
   border: 1px solid var(--accent-color-1);
   padding: 0.5em;
   border-radius: 10px;
+  &:user-invalid {
+    outline: 1px dashed red;
+  }
 }
 
 button {
@@ -80,4 +83,11 @@ button {
   align-items: space-between;
   justify-content: center;
   text-align: center;
+}
+
+.error-warning-text > * {
+  color: red;
+  & > * {
+    color: red;
+  }
 }
