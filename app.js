@@ -45,7 +45,7 @@ passport.use(
       );
       const user = rows[0];
 
-      const match = await bcrypt.compare(password, user.hashed_pwd);
+      const match = user ? await bcrypt.compare(password, user.hashed_pwd) : null;
 
       if (!user) {
         console.log("Username does not exist");
