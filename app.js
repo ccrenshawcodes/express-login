@@ -20,9 +20,21 @@ app.set("view engine", "ejs");
 const assetsPath = path.join(__dirname, "styles");
 app.use(express.static(assetsPath));
 
-//  Passport setup
-app.use(session({ secret: "cats", resave: false, saveUninitialized: false }));
+//  session setup
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24,
+    },
+  }),
+);
+
 app.use(passport.session());
+
+//  passport setup
 
 passport.use(
   new LocalStrategy(async (username, password, done) => {
