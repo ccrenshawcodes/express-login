@@ -86,10 +86,9 @@ passport.deserializeUser(async (id, done) => {
 
 app.use("/", myRouter);
 
-const PORT = 3000;
-app.listen(PORT, (error) => {
+app.listen(process.env.APP_PORT, (error) => {
   if (error) {
     throw error;
   }
-  console.log(`listening on port ${PORT}!`);
+  console.log(`listening on port ${process.env.APP_PORT}!`);
 });

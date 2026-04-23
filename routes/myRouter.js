@@ -12,6 +12,8 @@ const {
   loginValidators,
 } = require("../validation/validators.js");
 
+//routes
+
 myRouter.get("/create", (req, res) => {
   res.render("createUser");
 });
@@ -25,8 +27,6 @@ myRouter.post("/create", [createValidators], async (req, res, next) => {
     );
     return res.status(400).render("createUser", { errors: errors.array() });
   }
-
-  console.log(req.body.pwd);
 
   try {
     const pwdHash = await bcrypt.hash(req.body.pwd, 12);
