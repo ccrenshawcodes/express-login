@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --page-bg-color: #252426;
+  --page-text-color: #e2e2e2;
+  --accent-color-1: #c8b3e6;
+  --accent-color-2: #8e5dd2;
+}
+
+* {
+  background-color: var(--page-bg-color);
+  color: var(--page-text-color);
+  font-family: "Noto Sans", sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 80vh;
+  width: 100vw;
+}
+
+a {
+  color: var(--accent-color-1);
+  text-decoration: none;
+  &:hover {
+    font-weight: bold;
+    transition: all 0.25s ease-out;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
+}
+
+.input-pair {
+  margin: 2em 0;
+}
+
+.input-pair > * {
+  margin: 0.5em 0;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--accent-color-1);
+  padding: 0.5em;
+  border-radius: 10px;
+}
+
+button {
+  margin-top: 2em;
+  width: 100%;
+  padding: 0.5em;
+  border-radius: 10px;
+  background-color: var(--accent-color-2);
+  font-weight: bold;
+  border: none;
+  &:hover {
+    cursor: pointer;
+    box-shadow: -1px 1px 5px 1px var(--accent-color-2);
+    font-size: 1em;
+    transition: all 0.25s ease-out;
+  }
+}
