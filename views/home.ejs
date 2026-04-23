@@ -6,7 +6,7 @@
   </head>
   <body>
     <% if (locals.user){%>
-      <h1>Welcome back, <%= user.username %>!!</h1>
+      <h1>Welcome back, <%= user.first_name %>!!</h1>
       <p>Great to have you back.</p>
       <a href="/log-out">Log out</a>
     <%} else {%>
