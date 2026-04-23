@@ -42,6 +42,10 @@ myRouter.get("/log-out", (req, res, next) => {
   });
 });
 
+myRouter.get("/forgot-pwd", (req, res) => {
+  res.render("forgotPwd");
+});
+
 myRouter.get("/", (req, res) => {
   res.render("home", { user: req.user });
 });

@@ -11,7 +11,7 @@
       <a href="/log-out">Log out</a>
     <%} else {%>
     <h1>Please log in to continue...</h1>
-    <p>Psst... or <a href="/create">sign up here!</a></p>
+    <p>No account yet? <a href="/create">Sign up here</a>!</p>
     
     <form action="/log-in" method="POST">
       <div class="input-pair">
@@ -26,6 +26,7 @@
 
       <button>Log In</button>
     </form>
+    <a class="forgot-pwd" href="/forgot-pwd">Forgot username or password?</a>
     <%}%>
   </body>
 </html>

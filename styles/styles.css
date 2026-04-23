@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
 
 :root {
   --page-bg-color: #252426;
@@ -54,7 +54,7 @@ input {
 }
 
 button {
-  margin-top: 2em;
+  margin: 2em 0;
   width: 100%;
   padding: 0.5em;
   border-radius: 10px;
@@ -67,4 +67,17 @@ button {
     font-size: 1em;
     transition: all 0.25s ease-out;
   }
+}
+
+.forgot-pwd {
+  font-size: small;
+}
+
+.forgot-pwd-page {
+  display: flex;
+  flex-direction: column;
+  height: 40vh;
+  align-items: space-between;
+  justify-content: center;
+  text-align: center;
 }
